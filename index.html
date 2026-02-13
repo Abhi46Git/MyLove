@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babbiii, Will You Be My Valentine? 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffc3a0, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    position: relative;
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px #ff4d6d;
+}
+
+.love-text {
+    font-size: 1.2rem;
+    min-height: 40px;
+    margin: 15px 0;
+}
+
+.teddy {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: #d48b5f;
+    border-radius: 50%;
+    margin: auto;
+    cursor: pointer;
+    box-shadow: 0 0 40px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.ear {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #c17c52;
+    border-radius: 50%;
+    top: -20px;
+}
+
+.ear.left { left: -10px; }
+.ear.right { right: -10px; }
+
+.eye {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    top: 50px;
+    overflow: hidden;
+}
+
+.eye.left { left: 30px; }
+.eye.right { right: 30px; }
+
+.pupil {
+    width: 15px;
+    height: 15px;
+    background: black;
+    border-radius: 50%;
+    position: relative;
+    top: 10px;
+    left: 10px;
+}
+
+.nose {
+    position: absolute;
+    width: 25px;
+    height: 20px;
+    background: black;
+    border-radius: 50%;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 0 20px #ff4d6d;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ff4d6d;
+}
+
+.no {
+    background: white;
+    color: #ff4d6d;
+    position: absolute;
+}
+
+.orchids {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.floating-heart {
+    position: absolute;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <div class="orchids">🌸💐🌸</div>
+
+    <div class="teddy" id="teddy">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="eye left"><div class="pupil"></div></div>
+        <div class="eye right"><div class="pupil"></div></div>
+        <div class="nose"></div>
+    </div>
+
+    <h1>Babbiii 💖</h1>
+    <div class="love-text" id="typing"></div>
+
+    <div class="buttons">
+        <button class="yes" onclick="celebrate()">Yes My Love 💘</button>
+        <button class="no" id="noBtn">You don't have any other option baby girl 😏</button>
+    </div>
+</div>
+
+<script>
+// Typing effect
+const text = "Will you be my Valentine forever and ever? 🥺💕";
+let i = 0;
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 60);
+    }
+}
+typingEffect();
+
+// Eye follow
+document.addEventListener("mousemove", (e) => {
+    document.querySelectorAll(".pupil").forEach(pupil => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width/2;
+        const y = e.clientY - rect.top - rect.height/2;
+        const angle = Math.atan2(y, x);
+        const moveX = Math.cos(angle) * 8;
+        const moveY = Math.sin(angle) * 8;
+        pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+});
+
+// Teddy bounce
+document.getElementById("teddy").addEventListener("click", () => {
+    document.getElementById("teddy").style.transform = "scale(1.1)";
+    setTimeout(() => {
+        document.getElementById("teddy").style.transform = "scale(1)";
+    }, 200);
+});
+
+// Runaway No button
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 200) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+});
+
+// Celebration
+function celebrate() {
+    alert("YAYYYYY BABBBBIIII 💖 I LOVE YOUUUUU 🥰");
+    for(let i=0;i<60;i++){
+        let heart = document.createElement("div");
+        heart.className="floating-heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=window.innerHeight+"px";
+        heart.style.fontSize=Math.random()*30+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+</script>
+
+</body>
+</html>
